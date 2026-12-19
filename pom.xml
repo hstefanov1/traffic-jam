@@ -4,14 +4,14 @@
 
   <groupId>io.github.hstefanov1.trafficjam</groupId>
   <artifactId>traffic-jam</artifactId>
-  <version>1.0.1</version>
+  <version>1.0.2-SNAPSHOT</version>
   <packaging>jar</packaging>
 
   <scm>
     <connection>scm:git:https://github.com/hstefanov1/traffic-jam.git</connection>
     <developerConnection>scm:git:git@github.com:hstefanov1/traffic-jam.git</developerConnection>
     <url>https://github.com/hstefanov1/traffic-jam</url>
-    <tag>v1.0.1</tag>
+    <tag>HEAD</tag>
   </scm>
 
   <name>traffic-jam</name>
