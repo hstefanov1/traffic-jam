@@ -63,4 +63,4 @@ All users start together, so at most `users` requests are in flight at any momen
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE)

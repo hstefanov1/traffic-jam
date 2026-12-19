@@ -33,10 +33,6 @@ public final class Errors {
         return "Option %s must be greater than 0, got: %s".formatted(option.flag(), value);
     }
 
-    public static String negative(Option option, String value) {
-        return "Option %s must not be negative, got: %s".formatted(option.flag(), value);
-    }
-
     // Header
 
     public static String invalidHeader(String value) {
