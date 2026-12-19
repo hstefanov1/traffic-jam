@@ -9,6 +9,7 @@
 # Maven
 target/
 pom.xml.*
+release.properties
 
 # Gradle
 .gradle/

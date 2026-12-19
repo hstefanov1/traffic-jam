@@ -8,6 +8,13 @@
   <version>1.0.0-SNAPSHOT</version>
   <packaging>jar</packaging>
 
+  <scm>
+    <connection>scm:git:https://github.com/hstefanov1/traffic-jam.git</connection>
+    <developerConnection>scm:git:git@github.com:hstefanov1/traffic-jam.git</developerConnection>
+    <url>https://github.com/hstefanov1/traffic-jam</url>
+    <tag>HEAD</tag>
+  </scm>
+
   <name>traffic-jam</name>
   <description>Lightweight HTTP load generator in pure Java 21. No dependencies, runnable jar.</description>
   <licenses>
@@ -45,6 +52,16 @@
               <mainClass>io.github.hstefanov1.trafficjam.Main</mainClass>
             </manifest>
           </archive>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-release-plugin</artifactId>
+        <version>3.3.1</version>
+        <configuration>
+          <tagNameFormat>v@{project.version}</tagNameFormat>
+          <scmReleaseCommitComment>chore: release @{releaseLabel}</scmReleaseCommitComment>
+          <scmDevelopmentCommitComment>chore: prepare next development iteration</scmDevelopmentCommitComment>
         </configuration>
       </plugin>
     </plugins>
