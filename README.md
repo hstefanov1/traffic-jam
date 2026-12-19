@@ -12,6 +12,7 @@ Zero-dependency HTTP load generator written in pure Java 21, using virtual threa
 - One virtual thread per simulated user
 - Configurable method, URL, headers and body
 - Random delay between each user's requests
+- Latency percentiles (p50 / p95 / p99), throughput and error counts
 - Single runnable jar
 
 ## Requirements
@@ -60,6 +61,17 @@ Each simulated user is a virtual thread that:
 3. Repeats until it has sent `requests-per-user` requests.
 
 All users start together, so at most `users` requests are in flight at any moment.
+
+## Report
+
+When the run finishes, traffic-jam prints a summary with:
+
+- elapsed time and throughput in requests per second, including the random delays between requests
+- completed requests, split into successes (2xx responses), errors (any other HTTP status) and failures (no response at all, such as a timeout or a refused connection)
+- latency p50, p95, p99 and max
+- a count per HTTP status code and per failure type
+
+Redirects are not followed, so a 3xx response counts as an error. Each request has a fixed timeout of 30 seconds. Progress is logged every 5 seconds during long runs. If you stop the program early, no summary is printed.
 
 ## License
 
