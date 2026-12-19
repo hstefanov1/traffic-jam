@@ -118,6 +118,26 @@ public final class Results {
         }
 
         /**
+         * Responses with a 2xx status.
+         */
+        public long successes() {
+            long total = 0;
+            for (Map.Entry<Integer, Long> entry : statusCounts.entrySet()) {
+                if (entry.getKey() >= 200 && entry.getKey() < 300) {
+                    total += entry.getValue();
+                }
+            }
+            return total;
+        }
+
+        /**
+         * Responses with any other status.
+         */
+        public long errors() {
+            return responses() - successes();
+        }
+
+        /**
          * Requests that got no response at all (timeout, connection refused, ...).
          */
         public long failures() {

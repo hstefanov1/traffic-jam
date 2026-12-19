@@ -41,15 +41,7 @@ public final class Main {
         long elapsedMs = (System.nanoTime() - start) / 1_000_000;
         logger.info("Finished");
 
-        Results.Snapshot snapshot = results.snapshot();
-        logger.info("┌── RESULTS ──────────");
-        logger.info("│ Elapsed............: " + elapsedMs + "ms");
-        logger.info("│ Completed..........: " + snapshot.completed());
-        logger.info("│ Responses..........: " + snapshot.responses());
-        logger.info("│ Failures...........: " + snapshot.failures());
-        logger.info("│ Status-codes.......: " + snapshot.statusCounts());
-        logger.info("│ Failure-types......: " + snapshot.failureCounts());
-        logger.info("└─────────────────────");
+        Report.print(results.snapshot(), elapsedMs);
     }
 
     private static Config parse(String[] args) {
