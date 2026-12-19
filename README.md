@@ -45,6 +45,7 @@ Each option is a single argument in the form `--option=value`. Quote the value i
 | `--url`               | Target endpoint, an absolute `http` or `https` URL                                             |
 | `--header`            | Request header as `Name:value`. Repeatable                                                     |
 | `--body`              | Request body as a string                                                                       |
+| -v, --version         | Print the version and exit                                                                     |
 
 Total requests sent = `users` x `requests-per-user`. It must not exceed 2,147,483,647. Every request keeps its latency in memory (roughly 12 bytes each), so very large runs are also limited by the JVM heap, which you can raise with `java -Xmx`.
 

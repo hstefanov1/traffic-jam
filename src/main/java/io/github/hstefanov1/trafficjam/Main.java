@@ -2,6 +2,7 @@ package io.github.hstefanov1.trafficjam;
 
 import java.net.http.HttpRequest;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.function.Function;
@@ -15,6 +16,12 @@ public final class Main {
     }
 
     public static void main(String[] args) {
+        List<String> argList = List.of(args);
+        if (argList.contains("-v") || argList.contains("--version")) {
+            System.out.printf("traffic-jam %s%n", version());
+            return;
+        }
+
         Config config;
         Results results;
         try {
@@ -41,6 +48,11 @@ public final class Main {
         System.out.printf("%n");
         System.out.printf("Completed: %d requests in %dms%n", snapshot.completed(), elapsedMs);
         System.out.printf("%n");
+    }
+
+    private static String version() {
+        String version = Main.class.getPackage().getImplementationVersion();
+        return version != null ? version : "unknown";
     }
 
     private static Config parse(String[] args) {

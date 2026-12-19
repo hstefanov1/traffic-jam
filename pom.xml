@@ -49,6 +49,7 @@
           <archive>
             <manifest>
               <mainClass>io.github.hstefanov1.trafficjam.Main</mainClass>
+              <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
             </manifest>
           </archive>
         </configuration>
