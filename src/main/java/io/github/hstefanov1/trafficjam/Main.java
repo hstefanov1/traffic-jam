@@ -5,8 +5,11 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.function.Function;
+import java.util.logging.Logger;
 
 public final class Main {
+
+    private static final Logger logger = Logger.getLogger(Main.class.getName());
 
     private static final String OPTION_SEPARATOR = "=";
     private static final String HEADER_SEPARATOR = ":";
@@ -20,14 +23,33 @@ public final class Main {
 
     public static void main(String[] args) {
         Config config;
+        Results results;
         try {
             config = parse(args);
+            results = new Results(config.users(), config.requestsPerUser());
         } catch (IllegalArgumentException e) {
             System.err.println(e.getMessage());
             System.exit(2);
             return;
         }
         config.printConfig();
+
+        long total = config.users() * config.requestsPerUser();
+        logger.info("Started: %d users, %d requests in total".formatted(config.users(), total));
+        long start = System.nanoTime();
+        new Runner(config, results).run();
+        long elapsedMs = (System.nanoTime() - start) / 1_000_000;
+        logger.info("Finished");
+
+        Results.Snapshot snapshot = results.snapshot();
+        logger.info("┌── RESULTS ──────────");
+        logger.info("│ Elapsed............: " + elapsedMs + "ms");
+        logger.info("│ Completed..........: " + snapshot.completed());
+        logger.info("│ Responses..........: " + snapshot.responses());
+        logger.info("│ Failures...........: " + snapshot.failures());
+        logger.info("│ Status-codes.......: " + snapshot.statusCounts());
+        logger.info("│ Failure-types......: " + snapshot.failureCounts());
+        logger.info("└─────────────────────");
     }
 
     private static Config parse(String[] args) {

@@ -58,4 +58,11 @@ public final class Errors {
     public static String invalidUrl(Option option, String value) {
         return "Option %s must be an absolute http or https URL, got: %s".formatted(option.flag(), value);
     }
+
+    // Results
+
+    public static String tooManyRequests(long users, long requestsPerUser) {
+        return "%s x %s must not exceed %d requests in total, got: %d x %d"
+            .formatted(Option.USERS.flag(), Option.REQUESTS_PER_USER.flag(), Integer.MAX_VALUE, users, requestsPerUser);
+    }
 }

@@ -24,7 +24,7 @@ public record Config(
     public void printConfig() {
         String headersDetails = headers.isEmpty() ? "No" : "Yes (size: %d)".formatted(headers.size());
         String bodyDetails = body == null ? "No" : "Yes (length: %d)".formatted(body.length());
-        logger.info("┌── CONFIGURATIONS ───");
+        logger.info("┌── SETUP ────────────");
         logger.info("│ Users..............: " + users);
         logger.info("│ Requests-per-user..: " + requestsPerUser);
         logger.info("│ Max-delay..........: " + maxDelayMs + "ms");

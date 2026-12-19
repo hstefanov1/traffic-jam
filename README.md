@@ -45,7 +45,7 @@ Each option is a single argument in the form `--option=value`. Quote the value i
 | `--header`            | Request header as `Name:value`. Repeatable                                                     |
 | `--body`              | Request body as a string                                                                       |
 
-Total requests sent = `users` x `requests-per-user`.
+Total requests sent = `users` x `requests-per-user`. It must not exceed 2,147,483,647. Every request keeps its latency in memory (roughly 12 bytes each), so very large runs are also limited by the JVM heap, which you can raise with `java -Xmx`.
 
 `--users`, `--requests-per-user` and `--max-delay-ms` must be greater than zero. `--method` is case-insensitive and accepts `GET`, `POST`, `PUT`, `PATCH` and `DELETE`. `--body` is optional.
 
