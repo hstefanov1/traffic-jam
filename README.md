@@ -52,6 +52,19 @@ Total requests sent = `users` x `requests-per-user`. It must not exceed 2,147,48
 
 Headers are split on the first colon and trimmed. Header names are case-insensitive, so `Content-Type` and `content-type` count as duplicates. Restricted headers such as `Host`, `Content-Length`, `Connection` and `Upgrade` are rejected, because the JDK `HttpClient` does not allow them.
 
+### Example
+
+```bash
+java -jar target/traffic-jam.jar \
+  --users=5 \
+  --requests-per-user=10 \
+  --max-delay-ms=250 \
+  --method=get \
+  --url=https://example.re/ \
+  --header="content-type:application/json" \
+  --body='{"key":"value"}'
+```
+
 ## Load model
 
 Each simulated user is a virtual thread that:

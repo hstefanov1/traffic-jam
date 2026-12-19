@@ -2,11 +2,8 @@ package io.github.hstefanov1.trafficjam;
 
 import java.util.Locale;
 import java.util.Map;
-import java.util.logging.Logger;
 
 public final class Report {
-
-    private static final Logger logger = Logger.getLogger(Report.class.getName());
 
     private static final int BOX_WIDTH = 22;
     private static final int LABEL_WIDTH = 19;
@@ -34,7 +31,7 @@ public final class Report {
         section("STATUS CODES", snapshot.statusCounts());
         section("FAILURES", snapshot.failureCounts());
 
-        logger.info("└" + "─".repeat(BOX_WIDTH - 1));
+        System.out.printf("%s%s%n", "└", "─".repeat(BOX_WIDTH - 1));
     }
 
     private static void section(String title, Map<?, Long> counts) {
@@ -47,12 +44,12 @@ public final class Report {
 
     private static void header(String corner, String title) {
         int dashes = Math.max(3, BOX_WIDTH - (title.length() + 5));
-        logger.info(corner + "── " + title + " " + "─".repeat(dashes));
+        System.out.printf("%s── %s %s%n", corner, title, "─".repeat(dashes));
     }
 
     private static void line(String label, Object value) {
         String dots = ".".repeat(Math.max(2, LABEL_WIDTH - label.length()));
-        logger.info("│ " + label + dots + ": " + value);
+        System.out.printf("│ %s%s: %s%n", label, dots, value);
     }
 
     private static String millis(long nanos) {

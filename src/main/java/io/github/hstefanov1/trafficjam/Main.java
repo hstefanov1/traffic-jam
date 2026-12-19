@@ -5,18 +5,11 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.function.Function;
-import java.util.logging.Logger;
 
 public final class Main {
 
-    private static final Logger logger = Logger.getLogger(Main.class.getName());
-
     private static final String OPTION_SEPARATOR = "=";
     private static final String HEADER_SEPARATOR = ":";
-
-    static {
-        System.setProperty("java.util.logging.SimpleFormatter.format", "%1$tF %1$tT [%4$s] %5$s%6$s%n");
-    }
 
     private Main() {
     }
@@ -32,16 +25,22 @@ public final class Main {
             System.exit(2);
             return;
         }
+        System.out.printf("%n");
         config.printConfig();
+        System.out.printf("%n");
 
         long total = config.users() * config.requestsPerUser();
-        logger.info("Started: %d users, %d requests in total".formatted(config.users(), total));
+        System.out.printf("Started: %d users, %d requests in total%n", config.users(), total);
         long start = System.nanoTime();
         new Runner(config, results).run();
         long elapsedMs = (System.nanoTime() - start) / 1_000_000;
-        logger.info("Finished");
 
-        Report.print(results.snapshot(), elapsedMs);
+        Results.Snapshot snapshot = results.snapshot();
+        System.out.printf("%n");
+        Report.print(snapshot, elapsedMs);
+        System.out.printf("%n");
+        System.out.printf("Completed: %d requests in %dms%n", snapshot.completed(), elapsedMs);
+        System.out.printf("%n");
     }
 
     private static Config parse(String[] args) {

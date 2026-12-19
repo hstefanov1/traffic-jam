@@ -3,7 +3,7 @@ package io.github.hstefanov1.trafficjam;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.Map;
-import java.util.logging.Logger;
+import java.util.stream.Collectors;
 
 public record Config(
     long users,
@@ -15,24 +15,25 @@ public record Config(
     String body
 ) {
 
-    private static final Logger logger = Logger.getLogger(Config.class.getName());
-
     public Config {
         headers = Map.copyOf(headers);
     }
 
     public void printConfig() {
-        String headersDetails = headers.isEmpty() ? "No" : "Yes (size: %d)".formatted(headers.size());
-        String bodyDetails = body == null ? "No" : "Yes (length: %d)".formatted(body.length());
-        logger.info("┌── SETUP ────────────");
-        logger.info("│ Users..............: " + users);
-        logger.info("│ Requests-per-user..: " + requestsPerUser);
-        logger.info("│ Max-delay..........: " + maxDelayMs + "ms");
-        logger.info("│ Method.............: " + method);
-        logger.info("│ URL................: " + url);
-        logger.info("│ Headers............: " + headersDetails);
-        logger.info("│ Body...............: " + bodyDetails);
-        logger.info("└─────────────────────");
+        String names = headers.keySet().stream()
+            .sorted(String.CASE_INSENSITIVE_ORDER)
+            .collect(Collectors.joining(", "));
+        String headersDetails = headers.isEmpty() ? "none" : "%d (%s)".formatted(headers.size(), names);
+        String bodyDetails = body == null ? "none" : "%d characters".formatted(body.length());
+        System.out.printf("┌── SETUP ────────────%n");
+        System.out.printf("│ Users..............: %s%n", users);
+        System.out.printf("│ Requests-per-user..: %s%n", requestsPerUser);
+        System.out.printf("│ Max-delay..........: %sms%n", maxDelayMs);
+        System.out.printf("│ Method.............: %s%n", method);
+        System.out.printf("│ URL................: %s%n", url);
+        System.out.printf("│ Headers............: %s%n", headersDetails);
+        System.out.printf("│ Body...............: %s%n", bodyDetails);
+        System.out.printf("└─────────────────────%n");
     }
 
     public static Config create(Map<Option, String> options, Map<String, String> headers) {

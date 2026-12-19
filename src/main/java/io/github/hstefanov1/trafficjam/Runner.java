@@ -9,11 +9,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
-import java.util.logging.Logger;
 
 public final class Runner {
-
-    private static final Logger logger = Logger.getLogger(Runner.class.getName());
 
     private static final Duration TIMEOUT = Duration.ofSeconds(30);
     private static final Duration PROGRESS_INTERVAL = Duration.ofSeconds(5);
@@ -66,7 +63,7 @@ public final class Runner {
 
     private void logProgress() {
         long done = results.completed();
-        logger.info("Progress: %d / %d completed (%d%%)".formatted(done, total, done * 100 / total));
+        System.out.printf("Progress: %d / %d completed (%d%%)%n", done, total, done * 100 / total);
     }
 
     private void runUser(HttpClient client, int user) {
