@@ -24,4 +24,4 @@ jobs:
           cache: maven
 
       - name: Build
-        run: mvn -B -ntp clean package
+        run: mvn -B -ntp package
